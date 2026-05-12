@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+
+  --color-drp-burgundy: #711F25;
+  --color-drp-cherry: #B31B1B;
+  --color-drp-cream: #F5F2ED;
+  --color-drp-silver: #C0C0C0;
+  --color-drp-black: #0A0A0A;
+}
+
+@layer base {
+  body {
+    @apply bg-drp-black text-drp-cream font-sans antialiased selection:bg-drp-cherry selection:text-white;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  a, button, input, textarea, select {
+    cursor: none !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-white;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+  
+  .btn-primary {
+    @apply px-8 py-4 bg-drp-cherry text-white font-space font-semibold rounded-full transition-all duration-300 hover:bg-red-700 hover:scale-105 active:scale-95 shadow-xl;
+  }
+
+  .btn-outline {
+    @apply px-8 py-4 border-2 border-white/20 text-white font-space font-semibold rounded-full transition-all duration-300 hover:bg-white hover:text-drp-black hover:scale-105 active:scale-95;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #711F25;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B31B1B;
+}
